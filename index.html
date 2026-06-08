@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho 2026 - Campo e Cidade</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(#87CEEB,#dff7ff);
+    text-align:center;
+}
+
+header{
+    background:#2e8b57;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    margin:0;
+}
+
+#game{
+    width:90%;
+    max-width:800px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+#score{
+    font-size:24px;
+    color:#2e8b57;
+    margin-bottom:20px;
+}
+
+button{
+    background:#2e8b57;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    margin:10px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:#246b45;
+}
+
+#message{
+    font-size:20px;
+    margin-top:15px;
+    min-height:30px;
+}
+
+img{
+    width:180px;
+    margin:15px;
+}
+
+footer{
+    margin-top:30px;
+    background:#2e8b57;
+    color:white;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Agrinho 2026</h1>
+    <p>Campo e Cidade: Conectando o Futuro</p>
+</header>
+
+<div id="game">
+
+    <div id="score">Pontos: 0</div>
+
+    <h2>De onde vem este alimento?</h2>
+
+    <img id="foodImage" src="" alt="Alimento">
+
+    <div>
+        <button onclick="answer('campo')">🚜 Campo</button>
+        <button onclick="answer('cidade')">🏙️ Cidade</button>
+    </div>
+
+    <div id="message"></div>
+
+</div>
+
+<footer>
+    Projeto Educativo Agrinho 2026
+</footer>
+
+<script>
+let score = 0;
+let current = 0;
+
+const foods = [
+{
+name:"Tomate",
+origin:"campo",
+img:"https://cdn-icons-png.flaticon.com/512/2909/2909894.png"
+},
+{
+name:"Leite",
+origin:"campo",
+img:"https://cdn-icons-png.flaticon.com/512/2674/2674505.png"
+},
+{
+name:"Milho",
+origin:"campo",
+img:"https://cdn-icons-png.flaticon.com/512/5346/5346174.png"
+},
+{
+name:"Computador",
+origin:"cidade",
+img:"https://cdn-icons-png.flaticon.com/512/3474/3474360.png"
+},
+{
+name:"Prédio",
+origin:"cidade",
+img:"https://cdn-icons-png.flaticon.com/512/609/609803.png"
+}
+];
+
+function loadQuestion(){
+if(current >= foods.length){
+document.getElementById("game").innerHTML =
+`
+<h2>🎉 Parabéns!</h2>
+<p>Você concluiu o jogo.</p>
+<h3>Pontuação Final: ${score}</h3>
+<button onclick="location.reload()">Jogar Novamente</button>
+`;
+return;
+}
+
+document.getElementById("foodImage").src = foods[current].img;
+document.getElementById("foodImage").alt = foods[current].name;
+document.getElementById("message").innerHTML =
+`O que é isso? <strong>${foods[current].name}</strong>`;
+}
+
+function answer(choice){
+const item = foods[current];
+
+if(choice === item.origin){
+score += 10;
+document.getElementById("message").innerHTML =
+"✅ Correto! +" + 10 + " pontos";
+}else{
+document.getElementById("message").innerHTML =
+"❌ Resposta incorreta!";
+}
+
+document.getElementById("score").innerText =
+"Pontos: " + score;
+
+current++;
+
+setTimeout(loadQuestion,1000);
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
